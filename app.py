@@ -6,7 +6,9 @@ This is the Streamlit application that ties everything together.
 import streamlit as st
 import config
 import backend.sheets as sheets
-import frontend.pages as pages
+import frontend.pages.dashboard as dashboard
+import frontend.pages.entry_form as entry_form
+import frontend.pages.previous_entries as previous_entries
 
 
 def main():
@@ -31,14 +33,14 @@ def main():
         st.session_state['edit_data'] = None
 
     # Route to appropriate page
-    if page == "Dashboard":
-        pages.main_dashboard(df)
+    if page == "Record Today's Stats":
+        entry_form.entry_form(st.session_state.get('edit_data'))
         st.session_state['edit_data'] = None
-    elif page == "Record Today's Stats":
-        pages.entry_form(st.session_state.get('edit_data'))
+    elif page == "Dashboard":
+        dashboard.main_dashboard(df)
         st.session_state['edit_data'] = None
     elif page == "Previous Entries":
-        pages.previous_entries(df)
+        previous_entries.previous_entries(df)
         st.session_state['edit_data'] = None
 
 

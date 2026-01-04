@@ -3,7 +3,9 @@ Configuration settings for the Everyday Stats App.
 """
 
 # Debug mode
-DEBUG = True
+DEBUG = False
+
+STYLES_PATH = "frontend/styles/"
 
 # Google Sheets Configuration
 SPREADSHEET_ID = "1KURnHLSlHprBAHpq-4H8row-o3NzjTR1iLaHNLfMzQQ"
